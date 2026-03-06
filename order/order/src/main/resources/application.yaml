@@ -1,0 +1,53 @@
+
+spring:
+  application:
+    name: iShop - Order
+  datasource:
+    url: jdbc:postgresql://localhost:5555/ishop_orders
+    username: postgres
+    password: postgres
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    database-platform: org.hibernate.dialect.PostgreSQLDialect
+    hibernate:
+      ddl-auto: none
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+  kafka:
+    bootstrap-servers: "http://localhost:29092"
+    consumer:
+      group-id: ishop-order-update
+      auto-offset-reset: earliest
+
+  cloud:
+    config:
+      enabled: false
+      import-check:
+        enabled: false
+
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      fail-on-unknown-properties: false
+
+server:
+  port: 8083
+
+ishop:
+  orders:
+    clients:
+      products:
+        url: "http://127.0.0.1:8081/products"
+      customers:
+        url: "http://127.0.0.1:8082/customers"
+    secret:
+      key: "api-key-secret"
+  config:
+    kafka:
+      server-url: "http://localhost:29092"
+      topics:
+        orders-paid: "ishop.paid-orders"
+        orders-invoiced: "ishop.invoiced-orders"
+        orders-shipped: "ishop.shipped-orders"

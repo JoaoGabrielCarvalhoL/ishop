@@ -1,0 +1,30 @@
+spring:
+  application:
+    name: invoicing
+  kafka:
+    bootstrap-servers: "http://localhost:29092"
+    consumer:
+      group-id: ishop-invoice
+      auto-offset-reset: earliest
+
+  jackson:
+    default-property-inclusion: non_null
+    deserialization:
+      fail-on-unknown-properties: false
+
+ishop:
+  config:
+    kafka:
+      topics:
+        paid-orders: "ishop.paid-orders"
+        invoiced-orders: "ishop.invoiced-orders"
+
+
+server:
+  port: 8085
+
+minio:
+  url: "http://localhost:9000"
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: ishop-invoice
